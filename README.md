@@ -1,8 +1,5 @@
 <div align="center">
 
-  <!-- Animated Logo -->
-  <img src="https://your-logo-url.com/edunexus-logo.gif" alt="EduNexus Animated Logo" width="300"/>
-
   <!-- Animated Title -->
   
   <h1>
@@ -30,17 +27,17 @@
 
   <!-- Badges -->
   <p align="center">
-    <a href="https://github.com/username/edunexus/stargazers">
-      <img src="https://img.shields.io/github/stars/username/edunexus?style=for-the-badge&logo=starship&color=yellow" alt="Stars Badge"/>
+    <a href="https://github.com/muhammadibrahim313/EDUNEXUS-2.0/stargazers">
+      <img src="https://img.shields.io/github/stars/muhammadibrahim313/EDUNEXUS-2.0?style=for-the-badge&logo=starship&color=yellow" alt="Stars Badge"/>
     </a>
-    <a href="https://github.com/username/edunexus/network/members">
-      <img src="https://img.shields.io/github/forks/username/edunexus?style=for-the-badge&logo=git&color=blue" alt="Forks Badge"/>
+    <a href="https://github.com/muhammadibrahim313/EDUNEXUS-2.0/network/members">
+      <img src="https://img.shields.io/github/forks/muhammadibrahim313/EDUNEXUS-2.0?style=for-the-badge&logo=git&color=blue" alt="Forks Badge"/>
     </a>
-    <a href="https://github.com/username/edunexus/issues">
-      <img src="https://img.shields.io/github/issues/username/edunexus?style=for-the-badge&logo=codeigniter&color=red" alt="Issues Badge"/>
+    <a href="https://github.com/muhammadibrahim313/EDUNEXUS-2.0/issues">
+      <img src="https://img.shields.io/github/issues/muhammadibrahim313/EDUNEXUS-2.0?style=for-the-badge&logo=codeigniter&color=red" alt="Issues Badge"/>
     </a>
-    <a href="https://github.com/username/edunexus/blob/master/LICENSE">
-      <img src="https://img.shields.io/github/license/username/edunexus?style=for-the-badge&logo=molecule&color=green" alt="License Badge"/>
+    <a href="https://edunexus-2.streamlit.app/">
+      <img src="https://img.shields.io/badge/Live%20demo-Streamlit-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white" alt="Live demo"/>
     </a>
   </p>
 
@@ -56,10 +53,6 @@
 ---
 
 <h2 align="center">🌟 Features</h2>
-
-<div align="center">
-  <img src="https://docs.telerik.com/devtools/wpf/controls/radchartview/features/images/radchartview-features-animations-main-animations.gif" alt="Features Animation" width="80%"/>
-</div>
 
 
 - Personalized Learning Assistant 🎓
@@ -78,9 +71,7 @@
 <h2 align="center">🎥 Demo</h2>
 
 <p align="center">
-  <a href="https://lablab.ai/event/ibm-watsonx-assistant/btaji-crew/edunexus-2">
-    <img src="https://bakadesuyo.com/wp-content/uploads/2013/01/0305_WVadhd.jpg" alt="EduNexus Demo Video" width="15%" height="15%"/>
-  </a>
+  <b><a href="https://edunexus-2.streamlit.app/">Try the live app</a></b> · <a href="https://lablab.ai/event/ibm-watsonx-assistant/btaji-crew/edunexus-2">Watch the demo and pitch on lablab.ai</a>
 </p>
 
 ---
@@ -126,30 +117,23 @@
 - ![Streamlit](https://img.shields.io/badge/Streamlit-Latest-red?style=flat-square&logo=streamlit)
 - ![IBM Watsonx](https://img.shields.io/badge/Watsonx%20Assistant-API-blue?style=flat-square&logo=ibm)
 
-<h2 align="center">🚀 Key Features</h2>
-<ol>
-  <li><b>Modern Animated Headers:</b> Engaging visuals for title and logo.</li>
-  <li><b>Dynamic Features Section:</b> Clearly highlights unique functionalities.</li>
-  <li><b>Team Showcase:</b> Interactive table for team members.</li>
-  <li><b>Professional Quick Start:</b> Beginner-friendly setup instructions.</li>
-  <li><b>Social Links:</b> Easily connects visitors with your team.</li>
-</ol>
-
-
 <h2 align="center">💻 Quick Start Guide</h2>
 
 ```bash
 # Clone the repository
-git clone https://github.com/username/edunexus.git
-
-# Navigate to the project directory
-cd edunexus
+git clone https://github.com/muhammadibrahim313/EDUNEXUS-2.0.git
+cd EDUNEXUS-2.0
 
 # Install dependencies
 pip install -r requirements.txt
 
-# Start the application
-python app.py
+# Add your IBM watsonx credentials (keep these out of git)
+export WATSONX_APIKEY="your-api-key"
+export WATSONX_PROJECT_ID="your-project-id"
+export WATSONX_URL="your-watsonx-url"
+
+# Start the app
+streamlit run "👨‍🔧_Landing.py"
 ```
 
 <h2 align="center"> 👥 Meet Our Amazing Team</h2>
@@ -158,7 +142,6 @@ python app.py
   <tr>
     <td align="center">
       <a href="https://github.com/TSOlami"><img src="https://github.com/TSOlami.png" width="120px;" alt="TIJANI .S. OLALEKAN"/><br /><sub><b>TIJANI .S. OLALEKAN</b><br></sub></a><br />
-      <a href="https://www.linkedin.com/in/"><img src="https://img.shields.io/badge/LinkedIn-0077B5?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn" width="100px"/></a>
       <a href="https://github.com/TSOlami"><img src="https://img.shields.io/badge/GitHub-100000?style=for-the-badge&logo=github&logoColor=white" alt="GitHub" width="100px"/></a>
     </td>
     <td align="center">
@@ -194,9 +177,9 @@ python app.py
 <p align="center">We welcome contributions! Feel free to fork the repository, create a feature branch, and submit a pull request. Check out our contribution guidelines for more details.</p>
 
 <h2 align="center">📄 License</h2>
-<p align="center">This project is licensed under the MIT License. See the LICENSE file for details.</p>
+<p align="center">This project is licensed under the MIT License.</p>
 
-<div align="center"> <h3>Stay Connected</h3> <a href="https://www.facebook.com/username"> <img src="https://img.shields.io/badge/Facebook-%231877F2.svg?style=for-the-badge&logo=Facebook&logoColor=white" alt="Facebook Badge"/> </a> <a href="https://www.linkedin.com/in/ahmad-fakhar-357742258/"> <img src="https://img.shields.io/badge/LinkedIn-%230077B5.svg?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn Badge"/> </a> <a href="mailto:ahmadfakhar77797@gmail.com"> <img src="https://img.shields.io/badge/Email-%23D14836.svg?style=for-the-badge&logo=gmail&logoColor=white" alt="Email Badge"/> </a> </div>
+<div align="center"> <h3>Stay Connected</h3> <a href="https://www.linkedin.com/in/ahmad-fakhar-357742258/"> <img src="https://img.shields.io/badge/LinkedIn-%230077B5.svg?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn Badge"/> </a> <a href="mailto:ahmadfakhar77797@gmail.com"> <img src="https://img.shields.io/badge/Email-%23D14836.svg?style=for-the-badge&logo=gmail&logoColor=white" alt="Email Badge"/> </a> </div>
 
 <h2 align="center">Built with ❤️ by the BTAJI Team.</h2>
 
