@@ -1,4 +1,4 @@
-streamlit==1.32.0
+streamlit>=1.40
 ibm_watsonx_ai
 python-dotenv==1.0.0
 pandas
