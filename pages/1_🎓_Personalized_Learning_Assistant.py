@@ -1,5 +1,5 @@
 import streamlit as st
-from utils import load_css, run_watson_granite, show_error, show_success
+from utils import AI_OFF, load_css, run_watson_granite, show_error, show_success
 
 # Page config
 st.set_page_config(page_title="Personalized Learning Assistant", page_icon="🎓", layout="wide")
@@ -66,13 +66,13 @@ with col2:
                 
                 response = run_watson_granite(user_input, system_prompt)
                 
-                if response and not response.startswith("Error"):
+                if response and response != AI_OFF:
                     st.session_state.learning_history.append(
                         {"question": user_input, "answer": response}
                     )
                     show_success("Response generated!")
                 else:
-                    show_error(f"Failed to get response: {response}")
+                    st.info(response)
                 
             except Exception as e:
                 show_error(f"An error occurred: {str(e)}")

@@ -1,5 +1,5 @@
 import streamlit as st
-from utils import load_css, run_watson_granite, show_error, show_success, show_info
+from utils import AI_OFF, load_css, run_watson_granite, show_error, show_success, show_info
 import json
 
 # Page config
@@ -81,11 +81,11 @@ if format_code and code_input:
         {code_input}"""
         
         formatted_code = run_watson_granite(format_prompt)
-        if not formatted_code.startswith("Error"):
+        if formatted_code != AI_OFF:
             code_input = formatted_code
             show_success("Code formatted!")
         else:
-            show_error(f"Formatting failed: {formatted_code}")
+            st.info(formatted_code)
             
     except Exception as e:
         show_error(f"Formatting error: {str(e)}")
@@ -105,7 +105,7 @@ if analyze_code and code_input:
         
         response = run_watson_granite(code_input, system_prompt)
         
-        if not response.startswith("Error"):
+        if response != AI_OFF:
             st.session_state.code_history.append({
                 "code": code_input,
                 "language": programming_language,
@@ -114,7 +114,7 @@ if analyze_code and code_input:
             })
             show_success("Analysis complete!")
         else:
-            show_error(f"Analysis failed: {response}")
+            st.info(response)
             
     except Exception as e:
         show_error(f"Analysis error: {str(e)}")

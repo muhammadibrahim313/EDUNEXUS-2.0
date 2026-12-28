@@ -11,6 +11,8 @@ import json
 # Load environment variables
 load_dotenv('.streamlit/secrets.toml')
 
+AI_OFF = "The AI is not available right now. Everything else in this app still works."
+
 def init_watsonx():
     """Initialize WatsonX credentials and return model inference object"""
     try:
@@ -37,8 +39,7 @@ def init_watsonx():
             ),
             project_id=project_id
         )
-    except Exception as e:
-        st.error(f"Error initializing WatsonX: {str(e)}")
+    except Exception:
         return None
 
 def run_watson_granite(prompt, system_prompt=""):
@@ -46,7 +47,7 @@ def run_watson_granite(prompt, system_prompt=""):
     try:
         model_inference = init_watsonx()
         if not model_inference:
-            return "Error: Could not initialize WatsonX model"
+            return AI_OFF
 
         complete_prompt = f"{system_prompt}\n\n{prompt}" if system_prompt else prompt
         response = model_inference.generate(complete_prompt)
@@ -57,8 +58,8 @@ def run_watson_granite(prompt, system_prompt=""):
         generated_texts = [item.get('generated_text', '') for item in response['results']]
         return generated_texts[0] if generated_texts else "No response generated"
 
-    except Exception as e:
-        return f"Error: {str(e)}"
+    except Exception:
+        return AI_OFF
     finally:
         if 'model_inference' in locals():
             del model_inference

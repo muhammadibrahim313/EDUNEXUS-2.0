@@ -1,5 +1,5 @@
 import streamlit as st
-from utils import load_css, run_watson_granite, show_error, show_success, show_info
+from utils import AI_OFF, load_css, run_watson_granite, show_error, show_success, show_info
 from youtube_transcript_api import YouTubeTranscriptApi
 import json
 
@@ -81,7 +81,7 @@ with col2:
 
                 response = run_watson_granite(transcript_text, system_prompt)
 
-                if not response.startswith("Error"):
+                if response != AI_OFF:
                     st.session_state.summaries.append({
                         "url": youtube_url,
                         "summary": response,
@@ -90,7 +90,7 @@ with col2:
                     })
                     show_success("Summary generated successfully!")
                 else:
-                    show_error(f"Summarization failed: {response}")
+                    st.info(response)
             except Exception as e:
                 show_error(f"An error occurred: {str(e)}")
         else:
