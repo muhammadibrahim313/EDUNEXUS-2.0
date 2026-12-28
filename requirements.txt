@@ -1,4 +1,5 @@
 streamlit>=1.40
+groq
 ibm_watsonx_ai
 python-dotenv==1.0.0
 pandas

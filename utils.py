@@ -1,9 +1,6 @@
 import streamlit as st
 
-from ibm_watsonx_ai import Credentials
-from ibm_watsonx_ai.foundation_models import ModelInference
-from ibm_watsonx_ai.metanames import GenTextParamsMetaNames as GenParams
-from ibm_watsonx_ai.foundation_models.utils.enums import ModelTypes, DecodingMethods
+from groq import Groq
 import os
 from dotenv import load_dotenv
 import json
@@ -16,6 +13,11 @@ AI_OFF = "The AI is not available right now. Everything else in this app still w
 def init_watsonx():
     """Initialize WatsonX credentials and return model inference object"""
     try:
+        from ibm_watsonx_ai import Credentials
+        from ibm_watsonx_ai.foundation_models import ModelInference
+        from ibm_watsonx_ai.metanames import GenTextParamsMetaNames as GenParams
+        from ibm_watsonx_ai.foundation_models.utils.enums import DecodingMethods
+
         api_key = os.getenv('WATSONX_APIKEY')
         project_id = os.getenv('WATSONX_PROJECT_ID')
         url = os.getenv('WATSONX_URL')
@@ -42,9 +44,21 @@ def init_watsonx():
     except Exception:
         return None
 
+def ask_groq(prompt, system_prompt=""):
+    """The same question to a free Groq model"""
+    messages = [{"role": "system", "content": system_prompt}] if system_prompt else []
+    messages.append({"role": "user", "content": prompt})
+    answer = Groq(api_key=os.getenv("GROQ_API_KEY")).chat.completions.create(
+        model="openai/gpt-oss-120b", messages=messages, max_tokens=4000
+    )
+    return answer.choices[0].message.content or AI_OFF
+
 def run_watson_granite(prompt, system_prompt=""):
-    """Run WatsonX model with error handling"""
+    """Ask Groq if there is a Groq key, otherwise WatsonX"""
     try:
+        if os.getenv("GROQ_API_KEY"):
+            return ask_groq(prompt, system_prompt)
+
         model_inference = init_watsonx()
         if not model_inference:
             return AI_OFF
