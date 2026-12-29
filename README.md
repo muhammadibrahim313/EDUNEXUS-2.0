@@ -1,5 +1,7 @@
 <div align="center">
 
+  <img src="docs/cover.jpg" alt="Books as a staircase, with a graduation cap at the top" width="100%"/>
+
   <!-- Animated Title -->
   
   <h1>
